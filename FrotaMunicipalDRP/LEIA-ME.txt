@@ -1,0 +1,105 @@
+﻿FROTA MUNICIPAL DRP — CONTROLE DE KM, VIAGENS E COMBUSTÍVEL (INTRANET)
+Prefeitura Municipal de Dores do Rio Preto - ES
+Versão 1.1.1
+=====================================================================
+
+O QUE É
+Programa usado pelo navegador (Chrome, Edge, Firefox) em qualquer computador da rede.
+Ele roda em UM computador (o "servidor", que será o do responsável pelos transportes)
+e os outros acessam pelo endereço de rede desse computador. Funciona sem internet.
+Não precisa instalar nada: o Node.js (o "motor" do programa) já vem na pasta "node".
+
+---------------------------------------------------------------------
+1) LEVAR PARA O COMPUTADOR DO RESPONSÁVEL PELOS TRANSPORTES
+---------------------------------------------------------------------
+ a) Se o sistema estiver aberto neste computador, feche a janela preta.
+ b) Copie a pasta "FrotaMunicipalDRP" INTEIRA para o disco local do outro computador,
+    por exemplo C:\FrotaMunicipalDRP (NÃO deixe em pasta de rede, pen drive ou OneDrive).
+    - A pasta "dados" leva os lançamentos. Se quiser começar do zero no outro computador,
+      deixe a pasta "dados" vazia.
+    - A pasta "testes" só tem testes do programador; pode ir junto, não atrapalha.
+ c) No computador novo, clique com o botão direito em
+    "LIBERAR_ACESSO_NA_REDE (executar como administrador).bat" e escolha
+    "Executar como administrador". Isso libera a porta 8090 no Firewall (só rede local).
+ d) Dê dois cliques em "INICIAR_SISTEMA.bat". Abre uma janela preta com os endereços e o
+    navegador abre o sistema. Se o Windows perguntar sobre o Firewall, clique em "Permitir".
+ e) Primeiro acesso: usuário  admin  e senha  admin . O sistema pede uma senha nova.
+    O "admin" é o proprietário: nível Master permanente.
+ f) (Opcional) "CRIAR_ATALHO_NA_AREA_DE_TRABALHO.bat" cria o atalho "Frota Municipal".
+    "INICIAR_JUNTO_COM_O_WINDOWS.bat" faz o sistema abrir sozinho quando o computador ligar.
+
+ IMPORTANTE: a janela preta precisa ficar ABERTA (pode minimizar). Fechou = sistema desligado.
+ O computador servidor precisa estar ligado para os outros acessarem.
+ O Sistema de Estoque usa a porta 8080; a Frota usa a 8090. Os dois podem rodar juntos.
+
+---------------------------------------------------------------------
+2) NOS OUTROS COMPUTADORES DA REDE
+---------------------------------------------------------------------
+ Abra o navegador e digite o endereço mostrado na janela preta, por exemplo:
+     http://192.168.0.10:8090
+ Dica: salve nos favoritos. Peça à TI para fixar o IP do computador servidor.
+
+---------------------------------------------------------------------
+3) PRIMEIROS PASSOS
+---------------------------------------------------------------------
+ 1. Secretarias (Master): a Secretaria Municipal de Educação já vem criada. Crie as outras.
+ 2. Usuários: cadastre cada pessoa com uma senha provisória (ela troca no 1º acesso)
+    ou aprove os pedidos feitos em "Solicitar acesso" na tela de entrada.
+      Júnior  – lança viagens, abastecimentos e manutenções; corrige só o que lançou
+      Sênior  – + veículos, usuários e conferência do posto da secretaria; exclui (com motivo)
+      Master  – tudo, em todas as secretarias; cópias de segurança e auditoria
+ 3. Veículos (Sênior/Master): placa, modelo, km inicial, consumo de referência (km/l),
+    intervalo da troca de óleo e foto.
+ 4. Lançamentos antigos: "Importar planilha" (baixe o modelo, preencha, envie, confira a
+    prévia e confirme).
+ 5. Dia a dia:
+      Viagens          – a folha do Controle Diário; o talão da viagem vai junto
+      Abastecimentos   – talões avulsos (ligados sozinhos à viagem do mesmo dia)
+      Manutenções      – óleo, pneus, peças (a troca de óleo alimenta o alerta do Painel)
+      Condutores       – servidores habilitados (nome, nº, categoria e validade da CNH) e o
+                         Termo de Autorização para Autocondução, em duas vias (arquivo e
+                         condutor). Antes, preencha "Quem assina o termo". Viagem com
+                         condutor sem autorização vigente é gravada, mas avisa e vira alerta.
+      Relatórios       – Controle Diário em A4 paisagem para a Controladoria:
+                         "Imprimir / salvar PDF" → Salvar como PDF, Paisagem,
+                         desmarcar "Cabeçalhos e rodapés"
+      Conferência      – envie o PDF "Consumo por cliente" do posto; confira a leitura
+                         (ela é comparada com o "Total do cliente"), salve e veja o que
+                         confere e o que diverge
+
+---------------------------------------------------------------------
+4) CÓPIAS DE SEGURANÇA (BACKUP)
+---------------------------------------------------------------------
+ Todos os dados ficam no arquivo  dados\frota.db .
+ O sistema faz cópia automática ao iniciar e a cada 24 horas em  dados\backups
+ (guarda as 60 mais recentes). O Master tem a tela "Cópias de segurança" para fazer uma
+ cópia na hora e baixar. Toda semana, guarde a cópia mais recente num pen drive.
+
+ Para voltar uma cópia: feche o sistema; mova dados\frota.db (e frota.db-wal / frota.db-shm,
+ se existirem) para outra pasta; copie a cópia escolhida para "dados" com o nome frota.db;
+ abra o sistema de novo.
+
+ NUNCA altere o arquivo frota.db por fora do sistema: correções só pelo sistema, que guarda
+ quem fez, quando e o motivo (tela "Auditoria").
+
+---------------------------------------------------------------------
+5) CONFIGURAÇÕES (arquivo config.json — abra com o Bloco de Notas)
+---------------------------------------------------------------------
+ "porta": 8090           -> se mudar, mude também no arquivo de liberar o firewall
+ "abrir_navegador": true -> abre o navegador ao iniciar (false para não abrir)
+
+---------------------------------------------------------------------
+6) PARA A EQUIPE DE TI
+---------------------------------------------------------------------
+ - Node.js 22.13 ou superior (módulo nativo node:sqlite). Sem pacotes npm, sem internet.
+ - Iniciar:  node --disable-warning=ExperimentalWarning app/servidor.js
+ - Testes automáticos: testes\RODAR_TESTES.bat (usam bancos temporários de exemplo).
+ - Banco SQLite em dados/frota.db (modo WAL). Senhas PBKDF2-SHA256; cookie HttpOnly;
+   proteção CSRF; bloqueio após 5 senhas erradas; permissões conferidas no servidor.
+ - Uso interno (HTTP). Não exponha à internet.
+ - O node.exe incluído é o binário oficial do Node.js 22.23.3 para Windows x64.
+ - Leitura do PDF do posto: o posto gera o PDF pela "Microsoft Print to PDF", que não
+   guarda texto. O leitor reconhece as letras pelo desenho (app\posto-glifos.json).
+   Letra nova aparece como "□" na revisão; para ensinar, use ferramentas\aprender_letras.js.
+
+ Dúvidas, erros e sugestões: abra uma issue em https://github.com/juanrsenna-maker/frota-municipal-drp/issues

@@ -1,0 +1,23 @@
+/* Termo de Autorização para Autocondução — A4 retrato, margens do modelo (3 cm), duas vias */
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#e9ebe6;color:#000;font-family:Cambria,Georgia,"Times New Roman",serif}
+.barra{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#1d2327;color:#ecefe9;font:14px "Segoe UI",system-ui,sans-serif}
+.barra .dica{color:#9ba6ae;font-size:12.5px;flex:1 1 300px}
+.barra button,.barra a{font:inherit;font-weight:700;border-radius:8px;padding:8px 14px;border:1px solid #ffffff33;background:transparent;color:#ecefe9;cursor:pointer;text-decoration:none}
+.barra button.imp{background:#f2b300;border-color:#f2b300;color:#1b2126}
+.via{position:relative;width:210mm;height:296mm;margin:14px auto;background:#fff;padding:16mm 30mm 26mm;box-shadow:0 2px 12px #0002;break-after:page;page-break-after:always;font-size:12.5pt;line-height:1.5;overflow:hidden}
+.via:last-of-type{break-after:auto;page-break-after:auto}
+@media print{html,body{background:#fff}.barra{display:none}.via{margin:0;box-shadow:none}}
+.via-tag{position:absolute;top:8mm;right:12mm;font:600 8pt "Segoe UI",Arial,sans-serif;color:#555;border:1px solid #999;border-radius:3px;padding:1px 6px}
+.timbre{display:flex;align-items:center;justify-content:center;gap:4mm;margin-bottom:10mm;text-align:center;font-family:Arial,sans-serif;font-size:10pt}
+.timbre img{max-width:150mm;height:auto} .timbre img.brasao{width:18mm}
+h1{font-size:13pt;text-align:center;margin:0 0 9mm;letter-spacing:.01em}
+.corpo{text-align:justify;text-indent:15mm;margin:0 0 8mm}
+.data{text-align:center;margin:0 0 14mm}
+.assina{text-align:center;margin:0 auto 9mm;width:95mm;font-size:11.5pt;line-height:1.35}
+.assina .linha{border-top:.8px solid #000;margin-bottom:1.5mm}
+.assina small{font-size:9.5pt}
+.ciente{margin:4mm 0 12mm;text-align:justify}
+.obs{font-size:10.5pt;margin-top:6mm;line-height:1.4}
+.rodape{position:absolute;left:20mm;right:20mm;bottom:12mm;border-top:1.5px solid #1f3c96;padding-top:2mm;text-align:center;font:9pt Arial,sans-serif;color:#222}
